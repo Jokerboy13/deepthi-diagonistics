@@ -89,6 +89,9 @@ h2{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800;margin-bottom:8px}
 .more:hover{color:var(--ink)}
 .params{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:.85rem;background:var(--sea);border-radius:12px;padding:14px;max-height:260px;overflow:auto}
 .params li{position:relative;padding-left:16px}
+.params li.gh{grid-column:1/-1;padding-left:0;font-weight:700;color:var(--teal);border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:6px}
+.params li.gh:first-child{margin-top:0}
+.params li.gh::before{content:none}
 .params li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
 @media(max-width:420px){.params{grid-template-columns:1fr}}
 /* offers */
@@ -247,6 +250,25 @@ const $ = id => document.getElementById(id);
 const rupee = n => "₹" + n.toLocaleString("en-IN");
 let cat = "All", picked = new Set(), opened = new Set();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+/* "Group name: item; item; item"  -> group heading with sub-items. Groups are separated by a new line or | */
+function parseParams(s){
+  const out = [];
+  const add = (head, items) => {
+    items = items.map(x => x.trim()).filter(Boolean);
+    if (!head && !items.length) return;
+    const last = out[out.length - 1];
+    if (!head && last && !last.head) last.items.push(...items);
+    else out.push({ head, items });
+  };
+  (s || "").split(/[\n|]+/).forEach(g => {
+    const k = g.indexOf(":");
+    if (k > 0) add(g.slice(0, k).trim(), g.slice(k + 1).split(";"));
+    else add("", g.split(";"));
+  });
+  return out;
+}
+const pCount = t => (t.params || []).reduce((n, g) => n + g.items.length, 0);
+const pHTML = t => t.params.map(g => (g.head ? `<li class="gh">${esc(g.head)}</li>` : "") + g.items.map(x => `<li>${esc(x)}</li>`).join("")).join("");
 function more(i){ opened.has(i) ? opened.delete(i) : opened.add(i); draw(); }
 
 /* offer helpers: an offer counts only if "offer" is filled and lower than the normal price */
@@ -297,8 +319,8 @@ function draw(){
       <div><span class="tag">${t.category}</span>${hasOffer(t) ? `<span class="badge">${pct(t)}% OFF</span>` : ""}</div>
       <h3>${t.name}</h3>
       <p>${t.about}</p>
-      ${t.params && t.params.length ? `<button class="more" aria-expanded="${opened.has(t.i)}" onclick="more(${t.i})">${opened.has(t.i) ? "Hide details ▴" : "View all " + t.params.length + " parameters ▾"}</button>
-        ${opened.has(t.i) ? `<ul class="params">${t.params.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}` : ""}
+      ${pCount(t) ? `<button class="more" aria-expanded="${opened.has(t.i)}" onclick="more(${t.i})">${opened.has(t.i) ? "Hide details ▴" : "View all " + pCount(t) + " parameters ▾"}</button>
+        ${opened.has(t.i) ? `<ul class="params">${pHTML(t)}</ul>` : ""}` : ""}
       <div class="meta">
         <div><b>Sample</b>${t.sample}</div><div><b>Fasting</b>${t.fasting}</div>
         <div><b>Report</b>${t.report}</div>
@@ -384,7 +406,7 @@ async function loadSheet(){
       return { name:o.name, category:o.category || "Other", price:num(o.price),
         offer:num(o.offer || o["offer price"]), sample:o.sample || "—", fasting:o.fasting || "—",
         report:o.report || "—", about:o.about || "",
-        params:(o.parameters || o.details || "").split(/[\n;|]+/).map(x => x.trim()).filter(Boolean) };
+        params:parseParams(o.parameters || o.details) };
     });
     if (!list.length) throw new Error("No test rows found in the sheet");
     TESTS.splice(0, TESTS.length, ...list); picked.clear(); opened.clear(); cat = "All"; chips(); draw();
