@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deepthi Diagnostics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ink:#0A3636; --teal:#0F6B66; --mint:#DDF2EC; --sea:#EEF8F5; --paper:#FFFFFF;
+  --line:#CFE5DF; --amber:#F2A33A; --muted:#4F6B68; --ok:#2E9E6B; --warn:#E0852B;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Figtree,system-ui,sans-serif;color:var(--ink);background:var(--sea);line-height:1.6}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,sans-serif;line-height:1.1;letter-spacing:-.02em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
+/* nav */
+nav{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.25rem;text-decoration:none}
+.brand i{width:34px;height:34px;border-radius:10px;background:var(--teal);display:grid;place-items:center}
+.brand svg{width:20px;height:20px}
+.links{display:flex;gap:22px;font-weight:500;font-size:.95rem}
+.links a{text-decoration:none;color:var(--muted)}
+.links a:hover{color:var(--teal)}
+.btn{display:inline-block;background:var(--teal);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font:600 1rem Figtree;transition:background .2s}
+.btn:hover{background:var(--ink)}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.alt:hover{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;padding:72px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,5vw,3.8rem);font-weight:800}
+.hero p{color:#BFDAD5;margin:18px 0 28px;max-width:46ch;font-size:1.1rem}
+.hero .btn{background:var(--amber);color:var(--ink)}
+.hero .btn:hover{background:#fff}
+.hero .btn.alt{background:transparent;color:#fff;border-color:#6FA8A1;margin-left:8px}
+.hero .btn.alt:hover{background:#fff;color:var(--ink)}
+/* report card */
+.report{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:22px;box-shadow:0 24px 50px rgba(0,0,0,.35);transform:rotate(1.5deg)}
+.report header{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:10px;margin-bottom:6px}
+.row{padding:12px 0;border-bottom:1px solid var(--sea)}
+.row:last-child{border:0}
+.row .top{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem}
+.row small{color:var(--muted);font-weight:400}
+.bar{position:relative;height:8px;border-radius:8px;margin-top:10px;background:linear-gradient(90deg,#F6D9B0 0 25%,#BFE7D5 25% 75%,#F6D9B0 75%)}
+.bar b{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--teal);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:translateX(-50%);animation:slide 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slide{from{left:5%}}
+@media (prefers-reduced-motion:reduce){.bar b{animation:none}}
+
+/* facts strip */
+.facts{background:var(--paper);border-bottom:1px solid var(--line)}
+.facts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;padding-top:22px;padding-bottom:22px}
+.facts div{display:flex;gap:12px;align-items:center;font-weight:500}
+.facts span{width:40px;height:40px;border-radius:12px;background:var(--mint);display:grid;place-items:center;font-size:1.2rem}
+
+section{padding:68px 0}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:28px;max-width:60ch}
+
+/* test finder */
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.tools input{flex:1;min-width:220px;padding:14px 18px;border-radius:999px;border:1.5px solid var(--line);font:500 1rem Figtree;background:var(--paper)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font:500 .9rem Figtree;cursor:pointer;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:1.15rem}
+.tag{align-self:flex-start;background:var(--mint);color:var(--teal);font-size:.78rem;font-weight:600;padding:3px 10px;border-radius:999px}
+.card p{color:var(--muted);font-size:.93rem;flex:1}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.85rem;border-top:1px dashed var(--line);padding-top:10px}
+.meta b{display:block;font-size:.72rem;color:var(--muted);font-weight:500}
+.card .foot{display:flex;justify-content:space-between;align-items:center}
+.price{font:800 1.3rem 'Bricolage Grotesque'}
+.add{background:var(--mint);color:var(--teal);border:0;border-radius:999px;padding:8px 16px;font:600 .9rem Figtree;cursor:pointer}
+.add:hover{background:var(--teal);color:#fff}
+.empty{padding:36px;text-align:center;color:var(--muted);background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r)}
+
+/* booking */
+/* offers */
+#offers{display:none;padding:56px 0 0}
+.offerbox{background:linear-gradient(135deg,#FFF3DC,#FFE2B0);border:1.5px solid #F2C274;border-radius:24px;padding:28px}
+.offerbox h2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{background:var(--ink);color:#fff;font:600 .75rem Figtree;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.ograd{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+.ocard{background:#fff;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;position:relative}
+.ocard h3{font-size:1.05rem;padding-right:70px}
+.off{position:absolute;top:14px;right:14px;background:#D9442B;color:#fff;font:700 .8rem Figtree;padding:5px 10px;border-radius:999px}
+.oprice{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.was{color:var(--muted);text-decoration:line-through;font-size:.95rem}
+.now{font:800 1.4rem 'Bricolage Grotesque';color:var(--ink)}
+.save{font-size:.82rem;color:#2E7D4F;font-weight:600}
+.tag{display:inline-block}.badge{display:inline-block;background:#D9442B;color:#fff;font:700 .78rem Figtree;padding:3px 10px;border-radius:999px;margin-left:6px}
+.book{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bookbox{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
+input,select,textarea{padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);font:400 1rem Figtree;background:var(--sea);color:var(--ink)}
+.picked{background:var(--sea);border-radius:12px;padding:12px 14px;font-size:.92rem;min-height:48px}
+.picked em{color:var(--muted)}
+.total{display:flex;justify-content:space-between;font-weight:700;padding-top:6px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.contact .card{gap:4px}
+footer{background:var(--ink);color:#9FC2BC;text-align:center;padding:26px;font-size:.9rem}
+
+@media(max-width:820px){
+  .hero .wrap,.bookbox{grid-template-columns:1fr}
+  .links{display:none}
+  .report{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg></i>
+      <span id="brandName">Deepthi Diagnostics</span>
+    </a>
+    <div class="links"><a href="#tests">Tests</a><a href="#book">Book</a><a href="#contact">Contact</a></div>
+    <a class="btn" href="#book">Book a test</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Accurate results. Clear answers. Close to home.</h1>
+      <p>Walk in or book a home sample pickup. Most reports are ready the same day and shared on WhatsApp or email.</p>
+      <a class="btn" href="#tests">Browse tests</a><a class="btn alt" href="#book">Book now</a>
+    </div>
+    <div class="report" aria-hidden="true">
+      <header><span>Sample report</span><span>Deepthi Diagnostics</span></header>
+      <div class="row"><div class="top"><span>Hemoglobin</span><span>13.8 <small>g/dL</small></span></div><div class="bar"><b style="left:52%"></b></div></div>
+      <div class="row"><div class="top"><span>Fasting glucose</span><span>92 <small>mg/dL</small></span></div><div class="bar"><b style="left:48%"></b></div></div>
+      <div class="row"><div class="top"><span>TSH</span><span>3.1 <small>µIU/mL</small></span></div><div class="bar"><b style="left:58%"></b></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="facts">
+  <div class="wrap">
+    <div><span>🏠</span>Home sample collection</div>
+    <div><span>⏱️</span>Same-day reports</div>
+    <div><span>🧪</span>Quality-checked processes</div>
+    <div><span>💬</span>Reports on WhatsApp</div>
+  </div>
+</div>
+
+<section id="offers">
+  <div class="wrap">
+    <div class="offerbox">
+      <h2>Special offers <span class="pill">Limited time</span></h2>
+      <p class="sub" style="margin-bottom:0">Save on these tests now. Prices shown are the new offer prices.</p>
+      <div class="ograd" id="ograd"></div>
+    </div>
+  </div>
+</section>
+
+<section id="tests">
+  <div class="wrap">
+    <h2>Find your test</h2>
+    <p class="sub">Search by test name or choose a category. Tap “Add” to build your booking.</p>
+    <p id="status" style="font-size:.85rem;color:var(--muted);margin:-14px 0 14px"></p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search tests, e.g. thyroid, sugar, CBC" aria-label="Search tests">
+    </div>
+    <div class="chips" id="chips" style="margin-bottom:22px"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap bookbox">
+    <div>
+      <h2>Book your visit</h2>
+      <p class="sub">Choose tests above, fill in your details, and we will confirm on WhatsApp.</p>
+      <div class="picked" id="picked"><em>No tests selected yet.</em></div>
+      <div class="total"><span>Estimated total</span><span id="total">₹0</span></div>
+    </div>
+    <form id="form">
+      <label>Full name<input name="name" required autocomplete="name"></label>
+      <label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label>
+      <label>Preferred date<input name="date" type="date"></label>
+      <label>Sample collection
+        <select name="mode"><option>Walk in to the lab</option><option>Home collection</option></select>
+      </label>
+      <label>Address (for home collection)<textarea name="addr" rows="2"></textarea></label>
+      <button class="btn" type="submit">Send booking on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Visit or call us</h2>
+    <p class="sub">We are happy to help you choose the right test.</p>
+    <div class="contact">
+      <div class="card"><h3>Address</h3><p id="cAddr"></p></div>
+      <div class="card"><h3>Hours</h3><p id="cHours"></p></div>
+      <div class="card"><h3>Phone</h3><p><a id="cPhone"></a></p></div>
+    </div>
+  </div>
+</section>
+
+<footer>© <span id="yr"></span> Deepthi Diagnostics. Reports are for use with a doctor's advice.</footer>
+
+<script>
+/* ============================================================
+   1) EDIT YOUR LAB DETAILS HERE
+   ============================================================ */
+const LAB = {
+  sheetCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRET5lvpcsBiUgnx6g4JoRqg14giG2bmMjQj_SCMs4dbH0t4gaNki22JT85CzSowrcd4_NQscxJzRuZ/pub?output=csv",                        // paste your Google Sheet "published CSV" link here (see steps)
+  whatsapp: "919999999999",            // country code + number, no + or spaces
+  phoneShow: "+91 99999 99999",
+  address: "Your street, Your area, Your city, Andhra Pradesh – 000000",
+  hours: "Mon–Sat: 6:30 AM – 8:00 PM · Sun: 7:00 AM – 1:00 PM"
+};
+
+/* ============================================================
+   2) ADD YOUR LAB TESTS HERE (copy one block, paste, edit)
+   category = any heading you like; chips are created automatically
+   ============================================================ */
+const TESTS = [{"name": "Iron Deficiency Profile Advanced (6 Parameters)","category": "Hematology","price": 970.0,"sample": "Serum","fasting": "No","report": "6 Hours","about": "Diagnoses and monitors iron deficiency anemias by evaluating iron levels, transport, and storage across 6 parameters.","offer": 0},{"name": "Jaanch Thyroid Profile - Advanced (8 Parameters)","category": "Endocrinology","price": 2995.0,"sample": "Serum","fasting": "No","report": "3.5 Hours","about": "Comprehensive thyroid evaluation including FT3, FT4, UTSH, T3, T4, and thyroid antibodies (Anti-TPO, ATG, TRAB).","offer": 0},{"name": "Aarogyam Camp Profile 1 (62 Parameters)","category": "Preventive Health","price": 2530.0,"sample": "Whole Blood & Serum","fasting": "Yes (10-12 hrs)","report": "3.5 Hours","about": "Preventive health package covering 62 parameters across Lipid, Liver, Kidney, Thyroid, Diabetes, and CBC profiles.","offer": 0},{"name": "Aarogyam Camp Profile 3 (78 Parameters)","category": "Preventive Health","price": 5280.0,"sample": "Whole Blood & Serum","fasting": "Yes (10-12 hrs)","report": "3.5 Hours","about": "Expanded preventive checkup with 78 parameters including Vitamins, Cardiac Risk Markers, Iron Deficiency, Electrolytes, RF, ESR, and CRP.","offer": 0},{"name": "Aarogyam B Pro With UTSH (68 Parameters)","category": "Preventive Health","price": 2090.0,"sample": "Whole Blood & Serum","fasting": "Yes (10-12 hrs)","report": "6 Hours","about": "68-parameter preventive checkup covering Thyroid, Lipid, Liver, Kidney, Iron Deficiency, Electrolytes, Diabetes, and CBC.","offer": 0},{"name": "Aarogyam C Pro With UTSH (72 Parameters)","category": "Preventive Health","price": 2995.0,"sample": "Whole Blood & Serum","fasting": "Yes (10-12 hrs)","report": "6 Hours","about": "72-parameter health checkup adding Vitamin Profile (B12, D), Testosterone, and hs-CRP to core organ and blood profiles.","offer": 0},{"name": "Aarogyam C Pro with Heart Attack Risk (71 Parameters)","category": "Preventive Health","price": 3420.0,"sample": "Whole Blood & Serum","fasting": "Yes (10-12 hrs)","report": "6 Hours","about": "71-parameter preventive package featuring Troponin I Heart Attack Risk test along with Lipid, Liver, Kidney, Thyroid, and Vitamins.","offer": 0},{"name": "Complete Health Check With Vitamins (122 Parameters)","category": "Preventive Health","price": 2099.0,"sample": "Whole Blood, Serum & Urine","fasting": "Yes (10-12 hrs)","report": "6 Hours","about": "Comprehensive 122-parameter checkup including Toxic Elements (22), Cancer Marker (CEA), Cardiac Risk, Vitamins, and Complete Urine Analysis.","offer": 0},{"name": "Doctor Recommended Full Body Checkup Basic (68 Parameters)","category": "Preventive Health","price": 2200.0,"sample": "Whole Blood & Serum","fasting": "Yes (10-12 hrs)","report": "6 Hours","about": "68-parameter full body checkup for early NCD screening covering Thyroid, Lipid, Liver, Kidney, Iron, Diabetes, Vitamins, and CBC.","offer": 0},{"name": "Doctor Recommended Full Body Checkup Advanced (92 Parameters)","category": "Preventive Health","price": 2940.0,"sample": "Whole Blood, Serum & Urine","fasting": "Yes (10-12 hrs)","report": "6 Hours","about": "92-parameter advanced full body checkup adding Complete Urine Analysis (24 parameters) to the Basic Full Body package.","offer": 0},{"name": "Jaanch Diabetes Screening (12 Parameters)","category": "Endocrinology","price": 999.0,"sample": "Whole Blood & Serum","fasting": "Yes (10-12 hrs)","report": "Same Day","about": "12-parameter diabetes screening evaluating HbA1c, Fasting Blood Sugar, Average Blood Glucose, Kidney Profile, and Total Cholesterol/Triglycerides.","offer": 0},{"name": "Jaanch Diabetes Advanced (65 Parameters)","category": "Endocrinology","price": 1799.0,"sample": "Whole Blood, Serum & Urine","fasting": "Yes (10-12 hrs)","report": "3.5 Hours","about": "65-parameter advanced diabetes panel including Urinary Microalbumin, Lipid Profile, Kidney Profile, Electrolytes, CBC, and Urine Analysis.","offer": 0},{"name": "Aarogyam Female Panel (104 Parameters)","category": "Preventive Health","price": 2999.0,"sample": "Whole Blood & Serum","fasting": "Yes (10-12 hrs)","report": "3.5 Hours","about": "104-parameter female wellness panel covering Infertility hormones (FSH, LH, PRL), Pancreatic, Toxic Elements, Cardiac, Vitamins, and organ profiles.","offer": 0},{"name": "Jaanch - Womens Hairfall Screening Advanced (51 Parameters)","category": "Endocrinology","price": 3530.0,"sample": "Whole Blood & Serum","fasting": "No","report": "6 Hours","about": "51-parameter women's hairfall evaluation assessing hormonal balance (FSH, LH, PRL, Testosterone, SHBG), Thyroid, Iron, Vitamins, and minerals.","offer": 0},{"name": "Jaanch - Mens Hairfall Screening Advanced (47 Parameters)","category": "Endocrinology","price": 3495.0,"sample": "Whole Blood & Serum","fasting": "No","report": "6 Hours","about": "47-parameter men's hairfall evaluation testing DHT, SHBG, Cortisol, Thyroid, Iron, Vitamins, ANA, CRP, minerals, and CBC.","offer": 0},{"name": "Jaanch Cancer Screening Female Basic (6 Parameters)","category": "Oncology","price": 2140.0,"sample": "Serum","fasting": "No","report": "6 Hours","about": "6-parameter female cancer marker screening including AFP, Beta HCG, CA-125, CA 15.3, CA 19.9, and CEA.","offer": 0},{"name": "Jaanch Cancer Screening Female Advanced (37 Parameters)","category": "Oncology","price": 4275.0,"sample": "Whole Blood & Serum","fasting": "No","report": "3.5 Hours","about": "37-parameter advanced female cancer screening adding HE4, ROMA (pre/postmenopausal) scores, and CBC to core tumor markers.","offer": 0},{"name": "Jaanch Cancer Screening Male Basic (3 Parameters)","category": "Oncology","price": 1385.0,"sample": "Serum","fasting": "No","report": "6 Hours","about": "3-parameter male cancer marker screening measuring CA 19.9, CEA, and Prostate Specific Antigen (PSA).","offer": 0},{"name": "Jaanch Cancer Screening Male Advanced (35 Parameters)","category": "Oncology","price": 2140.0,"sample": "Whole Blood & Serum","fasting": "No","report": "6 Hours","about": "35-parameter advanced male cancer screening including Prostate Profile (Free PSA, % Free PSA, PSA), AFP-C, Beta HCG, CA 19.9, CEA, and CBC.","offer": 0},{"name": "Arthritis Profile Basic (69 Tests)","category": "Immunology","price": 3150.0,"sample": "Whole Blood & Serum","fasting": "Yes (10-12 hrs)","report": "6 Hours","about": "69-test joint health profile combining ANA, Rheumatoid Factor (RF), and CRP with Thyroid, Lipid, Liver, Kidney, Iron, Diabetes, and CBC.","offer": 0},{"name": "Arthritis Profile Advanced (73 Tests)","category": "Immunology","price": 4845.0,"sample": "Whole Blood & Serum","fasting": "Yes (10-12 hrs)","report": "6 Hours","about": "73-test comprehensive arthritis profile adding Anti-CCP, ASO, Complement 3 (C3), and HLA-B27 to the Basic Arthritis package.","offer": 0},{"name": "Complete Vitamin Profile (14 Tests)","category": "Nutrition","price": 5770.0,"sample": "Serum","fasting": "No","report": "6 Hours","about": "Evaluates 14 essential micronutrients including Vitamins A, B1, B2, B3, B5, B6, B7, B9, B12, D Total, D2, D3, E, and K.","offer": 0},{"name": "Jaanch Hypertension Package (97 Parameters)","category": "Preventive Health","price": 3999.0,"sample": "Whole Blood, Serum & Urine","fasting": "Yes (10-12 hrs)","report": "Same Day","about": "97-parameter hypertension package assessing heart attack, stroke, kidney, and diabetes risks with Troponin I, Cortisol, Microalbumin, and organ profiles.","offer": 0},{"name": "Allergy Non Veg Food Panel (By ELISA) (10 Parameters)","category": "Allergy","price": 3880.0,"sample": "Serum","fasting": "No","report": "3.5 Hours","about": "ELISA-based 10-parameter non-vegetarian food allergy panel testing Total IgE and reactions to beef, chicken, crab, egg, fish, mutton, pork, prawn, and shrimp.","offer": 0},{"name": "Allergy Drug Panel (By ELISA) (23 Parameters)","category": "Allergy","price": 6115.0,"sample": "Serum","fasting": "No","report": "3.5 Hours","about": "ELISA-based 23-parameter drug allergy panel testing Total IgE and sensitivity to 22 common medications including penicillin, aspirin, ibuprofen, and sulpha.","offer": 0},{"name": "Allergy Panel Veg Food And Nonveg (By ELISA) (91 Parameters)","category": "Allergy","price": 8000.0,"sample": "Serum","fasting": "No","report": "3.5 Hours","about": "Comprehensive 91-parameter ELISA food allergy panel testing Total IgE and sensitivities across vegetarian, dairy, grain, nut, fruit, and non-veg foods.","offer": 0}];
+
+/* ============================================================
+   Page code (you rarely need to change anything below)
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const rupee = n => "₹" + n.toLocaleString("en-IN");
+let cat = "All", picked = new Set();
+
+/* offer helpers: an offer counts only if "offer" is filled and lower than the normal price */
+const hasOffer = t => t.offer > 0 && t.price > 0 && t.offer < t.price;
+const eff = t => hasOffer(t) ? t.offer : t.price;
+const pct = t => Math.round((1 - t.offer / t.price) * 100);
+const priceHTML = t => hasOffer(t)
+  ? `<span class="oprice"><span class="was">${rupee(t.price)}</span><span class="now">${rupee(t.offer)}</span></span>`
+  : `<span class="price">${rupee(t.price)}</span>`;
+
+function drawOffers(){
+  const list = TESTS.map((t,i)=>({...t,i})).filter(hasOffer);
+  $("offers").style.display = list.length ? "block" : "none";
+  $("ograd").innerHTML = list.map(t => `
+    <article class="ocard">
+      <span class="off">${pct(t)}% OFF</span>
+      <h3>${t.name}</h3>
+      <div class="oprice"><span class="was">${rupee(t.price)}</span><span class="now">${rupee(t.offer)}</span></div>
+      <span class="save">You save ${rupee(t.price - t.offer)}</span>
+      <button class="add" onclick="toggle(${t.i})">${picked.has(t.i) ? "Remove" : "Add to booking"}</button>
+    </article>`).join("");
+}
+
+$("cAddr").textContent = LAB.address;
+$("cHours").textContent = LAB.hours;
+$("cPhone").textContent = LAB.phoneShow;
+$("cPhone").href = "tel:+" + LAB.whatsapp;
+$("yr").textContent = new Date().getFullYear();
+
+function chips(){
+  const cats = ["All", ...new Set(TESTS.map(t => t.category))];
+  $("chips").innerHTML = "";
+  cats.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = c; b.setAttribute("aria-pressed", c === cat);
+    b.onclick = () => { cat = c; chips(); draw(); };
+    $("chips").appendChild(b);
+  });
+}
+
+function draw(){
+  const q = $("q").value.trim().toLowerCase();
+  const list = TESTS.map((t,i)=>({...t,i})).filter(t =>
+    (cat === "All" || t.category === cat) &&
+    (t.name + " " + t.category + " " + t.about).toLowerCase().includes(q));
+  $("grid").innerHTML = list.length ? list.map(t => `
+    <article class="card">
+      <div><span class="tag">${t.category}</span>${hasOffer(t) ? `<span class="badge">${pct(t)}% OFF</span>` : ""}</div>
+      <h3>${t.name}</h3>
+      <p>${t.about}</p>
+      <div class="meta">
+        <div><b>Sample</b>${t.sample}</div><div><b>Fasting</b>${t.fasting}</div>
+        <div><b>Report</b>${t.report}</div>
+      </div>
+      <div class="foot">${priceHTML(t)}
+        <button class="add" onclick="toggle(${t.i})">${picked.has(t.i) ? "Remove" : "Add"}</button></div>
+    </article>`).join("")
+    : `<div class="empty" style="grid-column:1/-1">No tests match your search. Try another name or call us at ${LAB.phoneShow}.</div>`;
+  drawOffers();
+}
+
+function toggle(i){
+  picked.has(i) ? picked.delete(i) : picked.add(i);
+  const sel = [...picked].map(i => TESTS[i]);
+  $("picked").innerHTML = sel.length ? sel.map(t => `${t.name} — ${rupee(eff(t))}`).join("<br>") : "<em>No tests selected yet.</em>";
+  $("total").textContent = rupee(sel.reduce((s,t) => s + eff(t), 0));
+  draw();
+}
+
+$("q").addEventListener("input", draw);
+
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const sel = [...picked].map(i => TESTS[i]);
+  const msg = [
+    "New booking – Deepthi Diagnostics",
+    "Name: " + f.get("name"), "Phone: " + f.get("phone"),
+    "Date: " + (f.get("date") || "Any"), "Type: " + f.get("mode"),
+    f.get("addr") ? "Address: " + f.get("addr") : "",
+    "Tests: " + (sel.length ? sel.map(t => t.name).join(", ") : "Not selected"),
+    "Estimated total: " + $("total").textContent
+  ].filter(Boolean).join("\n");
+  window.open("https://wa.me/" + LAB.whatsapp + "?text=" + encodeURIComponent(msg), "_blank");
+});
+
+function parseCSV(text){
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (q){
+      if (c === '"' && text[i+1] === '"'){ cell += '"'; i++; }
+      else if (c === '"') q = false;
+      else cell += c;
+    } else if (c === '"') q = true;
+    else if (c === ","){ row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r"){
+      if (c === "\r" && text[i+1] === "\n") i++;
+      row.push(cell); rows.push(row); row = []; cell = "";
+    } else cell += c;
+  }
+  if (cell || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+
+async function loadSheet(){
+  const st = $("status");
+  if (!LAB.sheetCsv){ return; }
+  st.textContent = "Loading latest tests…";
+  try{
+    const sep = LAB.sheetCsv.includes("?") ? "&" : "?";
+    const url = LAB.sheetCsv + sep + "t=" + Date.now();
+    const routes = [url,
+      "https://corsproxy.io/?" + encodeURIComponent(url),
+      "https://api.allorigins.win/raw?url=" + encodeURIComponent(url)];
+    let text = "", lastErr;
+    for (const r of routes){
+      try{
+        const res = await fetch(r);
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        text = (await res.text()).replace(/^\uFEFF/, "");
+        if (text.trim()) break;
+      }catch(err){ lastErr = err; }
+    }
+    if (!text.trim()) throw lastErr || new Error("empty response");
+    if (/^\s*<(!doctype|html)/i.test(text)) throw new Error("Link is not CSV. Re-publish the sheet as CSV.");
+    const rows = parseCSV(text);
+    const head = rows.shift().map(h => h.trim().toLowerCase());
+    if (!head.includes("name")) throw new Error("Row 1 needs a heading called name");
+    const list = rows.filter(r => r[0] && r[0].trim()).map(r => {
+      const o = {}; head.forEach((h,i) => o[h] = (r[i] || "").trim());
+      const num = v => Number((v || "").replace(/[^0-9.]/g, "")) || 0;
+      return { name:o.name, category:o.category || "Other", price:num(o.price),
+        offer:num(o.offer || o["offer price"]), sample:o.sample || "—", fasting:o.fasting || "—",
+        report:o.report || "—", about:o.about || "" };
+    });
+    if (!list.length) throw new Error("No test rows found in the sheet");
+    TESTS.splice(0, TESTS.length, ...list); picked.clear(); cat = "All"; chips(); draw();
+    st.textContent = "";
+  }catch(e){
+    st.textContent = "Could not load live tests (" + e.message + "). Showing the saved list of tests.";
+    console.warn(e);
+  }
+}
+
+chips(); draw(); loadSheet();
+</script>
+</body>
+</html>
