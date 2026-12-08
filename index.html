@@ -233,19 +233,6 @@ form{display:grid;gap:14px}
 label{font-weight:600;font-size:.9rem;display:grid;gap:6px}
 input,select,textarea{padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);font:400 1rem Figtree;background:var(--sea);color:var(--ink)}
 
-/* Quick Add Test + Patients sub-option inside Book section */
-.qadd{background:#F4FAF8;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:16px;display:grid;gap:10px}
-.qadd-title{font:700 .86rem 'Plus Jakarta Sans',sans-serif;color:var(--teal);text-transform:uppercase;letter-spacing:.05em}
-.qadd-row{display:grid;grid-template-columns:1fr 110px auto;gap:10px;align-items:end}
-.qadd-row label{font-size:.8rem;color:var(--muted);gap:4px}
-.qadd-row select,.qadd-row input{background:#fff;padding:10px 12px;font-size:.92rem;border-radius:10px}
-.qadd-row input{text-align:center;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif}
-.qadd-btn{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:11px 16px;font:700 .88rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s}
-.qadd-btn:hover{background:var(--ink)}
-.qadd-prev{font-size:.84rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:8px;font-variant-numeric:tabular-nums}
-.qadd-prev b{color:var(--ink);font-family:'Plus Jakarta Sans',sans-serif}
-@media(max-width:540px){.qadd-row{grid-template-columns:1fr 1fr}.qadd-row label:first-child{grid-column:1/-1}}
-
 .picked{background:var(--sea);border-radius:16px;padding:8px 14px;font-size:.92rem;min-height:52px;display:grid;border:1px solid var(--line)}
 .picked em{color:var(--muted);padding:10px 0}
 .pl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;padding:14px 0;border-bottom:1px dashed var(--line);align-items:center}
@@ -344,22 +331,7 @@ footer{background:var(--ink);color:#9FC2BC;text-align:center;padding:26px;font-s
   <div class="wrap bookbox">
     <div>
       <h2>Book your visit</h2>
-      <p class="sub">Add tests below or from the catalog, type the number of patients for each test, and your bill updates automatically.</p>
-
-      <div class="qadd">
-        <div class="qadd-title">Add a test &amp; number of patients</div>
-        <div class="qadd-row">
-          <label>Select test
-            <select id="bookTestSel" onchange="updateQuickPreview()"></select>
-          </label>
-          <label>No. of patients
-            <input id="bookTestQty" type="number" min="1" max="50" value="1" oninput="updateQuickPreview()" onblur="clampQuickQty()">
-          </label>
-          <button type="button" class="qadd-btn" onclick="quickAddTest()">+ Add to bill</button>
-        </div>
-        <div class="qadd-prev" id="qaddPrev"></div>
-      </div>
-
+      <p class="sub">Choose tests above, type the number of patients for each test, and your bill updates automatically.</p>
       <div class="picked" id="picked"><em>No tests selected yet.</em></div>
       <div class="total"><span>Total bill</span><span id="total">₹0</span></div>
       <div class="tsub" id="tsub"></div>
@@ -414,8 +386,8 @@ footer{background:var(--ink);color:#9FC2BC;text-align:center;padding:26px;font-s
    ============================================================ */
 const LAB = {
   sheetCsv: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRET5lvpcsBiUgnx6g4JoRqg14giG2bmMjQj_SCMs4dbH0t4gaNki22JT85CzSowrcd4_NQscxJzRuZ/pub?output=csv",
-  whatsapp: "+916281678964",
-  phoneShow: "+916281678964",
+  whatsapp: "916281678964",
+  phoneShow: "+91 62816 78964",
   address: "Your street, Your area, Your city, Andhra Pradesh – 000000",
   hours: "Mon–Sat: 6:30 AM – 8:00 PM · Sun: 7:00 AM – 1:00 PM"
 };
@@ -490,41 +462,6 @@ function chips(){
     b.onclick = () => { cat = c; chips(); draw(); };
     $("chips").appendChild(b);
   });
-}
-
-function populateBookSelect(){
-  const sel = $("bookTestSel");
-  const prev = sel.value;
-  sel.innerHTML = TESTS.map((t, i) => `<option value="${i}">${esc(t.name)} — ${rupee(eff(t))}</option>`).join("");
-  if (prev !== "" && TESTS[prev]) sel.value = prev;
-  updateQuickPreview();
-}
-
-function updateQuickPreview(){
-  const i = parseInt($("bookTestSel").value, 10);
-  if (isNaN(i) || !TESTS[i]) { $("qaddPrev").innerHTML = ""; return; }
-  const raw = parseInt($("bookTestQty").value, 10);
-  const n = (!isNaN(raw) && raw >= 1) ? Math.min(MAXQ, raw) : 1;
-  const unit = eff(TESTS[i]);
-  $("qaddPrev").innerHTML = `<span>${n} ${n === 1 ? "patient" : "patients"} × ${rupee(unit)}</span><b>Subtotal: ${rupee(unit * n)}</b>`;
-}
-
-function clampQuickQty(){
-  const el = $("bookTestQty");
-  el.value = Math.max(1, Math.min(MAXQ, parseInt(el.value, 10) || 1));
-  updateQuickPreview();
-}
-
-function quickAddTest(){
-  const i = parseInt($("bookTestSel").value, 10);
-  if (isNaN(i) || !TESTS[i]) return;
-  const n = Math.max(1, Math.min(MAXQ, parseInt($("bookTestQty").value, 10) || 1));
-  picked.add(i);
-  qty.set(i, n);
-  $("bookTestQty").value = 1;
-  updateQuickPreview();
-  renderPicked();
-  draw();
 }
 
 function draw(){
@@ -839,7 +776,7 @@ async function loadSheet(){
         params:parseParams(o.parameters || o.details) };
     });
     if (!list.length) throw new Error("No test rows found in the sheet");
-    TESTS.splice(0, TESTS.length, ...list); picked.clear(); qty.clear(); renderPicked(); opened.clear(); cmp = []; cmpBar(); cat = "All"; chips(); populateBookSelect(); draw();
+    TESTS.splice(0, TESTS.length, ...list); picked.clear(); qty.clear(); renderPicked(); opened.clear(); cmp = []; cmpBar(); cat = "All"; chips(); draw();
     st.style.color = "#2E7D4F";
     st.textContent = "✓ Live tests loaded from your sheet (" + list.length + " tests" + (list.some(hasOffer) ? ", offers active" : ", no offers") + ")";
   }catch(e){
@@ -849,7 +786,7 @@ async function loadSheet(){
   }
 }
 
-chips(); populateBookSelect(); draw(); loadSheet();
+chips(); draw(); loadSheet();
 </script>
 </body>
 </html>
