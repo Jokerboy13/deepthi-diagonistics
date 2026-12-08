@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -84,6 +84,52 @@ h2{font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800;margin-bottom:8px}
 .empty{padding:36px;text-align:center;color:var(--muted);background:var(--paper);border:1.5px dashed var(--line);border-radius:var(--r)}
 
 /* booking */
+/* compare */
+.acts{display:flex;gap:8px;align-items:center}
+.cmpb{background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 .85rem Figtree;cursor:pointer}
+.cmpb[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#cbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:999px;padding:10px 12px 10px 22px;display:none;align-items:center;gap:12px;z-index:15;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 24px);font-size:.92rem}
+#cbar button{border:0;border-radius:999px;padding:9px 16px;font:600 .88rem Figtree;cursor:pointer}
+#cbar .go{background:var(--amber);color:var(--ink)}
+#cbar .go:disabled{opacity:.5;cursor:not-allowed}
+#cbar .clr{background:transparent;color:#BFDAD5}
+#cmodal{position:fixed;inset:0;background:rgba(10,54,54,.6);z-index:30;display:none;align-items:center;justify-content:center;padding:12px}
+.cpanel{background:#fff;border-radius:20px;width:100%;max-width:1040px;max-height:94vh;display:flex;flex-direction:column;overflow:hidden}
+.chead{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line)}
+.chead h3{font-size:1.3rem}
+.chead button{background:none;border:0;font-size:1.7rem;line-height:1;cursor:pointer;color:var(--ink)}
+.cscroll{overflow:auto;position:relative}
+.cgrid{min-width:max-content}
+.cr{display:grid;grid-template-columns:210px repeat(var(--n),minmax(200px,1fr));border-bottom:1px solid var(--sea);align-items:center}
+.cr>div{padding:12px 16px}
+.cr>div:first-child{position:sticky;left:0;background:#fff;z-index:2;border-right:1px solid var(--line)}
+.cr>div:not(:first-child){text-align:center}
+.stick{position:sticky;top:0;z-index:4;background:#fff;box-shadow:0 2px 8px rgba(10,54,54,.08)}
+.cr.hd>div:not(:first-child){background:#EAF4FB;text-align:left;border-left:1px solid var(--line)}
+.hd h4{font:700 1.05rem 'Bricolage Grotesque';line-height:1.2;margin-bottom:6px}
+.hd .fa{font-size:.85rem;color:var(--muted)}
+.hd .crm{background:none;border:0;color:#B3261E;font:500 .78rem Figtree;cursor:pointer;padding:0;margin-top:4px;text-decoration:underline}
+.cr.pr>div:not(:first-child){text-align:left;background:#fff}
+.legend{font-size:.8rem;color:var(--muted);display:grid;gap:6px}
+.legend span{display:flex;align-items:center;gap:8px}
+.sw{display:flex;align-items:center;gap:10px;border:1.5px solid #F0645A;color:#D9442B;border-radius:10px;padding:8px 12px;font:600 .85rem Figtree;background:#fff;cursor:pointer;width:100%;justify-content:space-between}
+.sw i{width:38px;height:22px;border-radius:12px;background:#B8C7C5;position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked=true] i{background:var(--teal)}
+.sw[aria-checked=true] i::after{left:19px}
+.cbook{background:var(--teal);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:600 .92rem Figtree;cursor:pointer;width:100%}
+.cbook:hover{background:var(--ink)}
+.cr.cnt{font-weight:700}
+.cr.grp>div:first-child{font-weight:700}
+.gtog{background:none;border:0;font:700 .95rem Figtree;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;width:100%;padding:0;text-align:left;gap:8px}
+.cr.itm>div:first-child{color:var(--muted);font-size:.9rem;padding-left:26px;font-weight:400}
+.cr.itm>div{padding-top:9px;padding-bottom:9px}
+.ic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 .85rem Figtree;color:#fff}
+.ic.ok{background:#2E9E6B}.ic.no{background:#D9442B}.ic.part{background:#F2A33A;border-radius:7px}
+.ic.o{width:22px;height:22px;background:#fff;border:1.5px solid;font-size:.72rem}
+.ic.o.ok{color:#2E9E6B}.ic.o.no{color:#D9442B}
+.cnote{padding:28px;text-align:center;color:var(--muted)}
+@media(max-width:600px){.cr{grid-template-columns:130px repeat(var(--n),minmax(150px,1fr))}.cr>div{padding:10px}}
 /* more details */
 .more{align-self:flex-start;background:none;border:0;padding:0;color:var(--teal);font:600 .9rem Figtree;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .more:hover{color:var(--ink)}
@@ -225,6 +271,11 @@ footer{background:var(--ink);color:#9FC2BC;text-align:center;padding:26px;font-s
 
 <footer>© <span id="yr"></span> Deepthi Diagnostics. Reports are for use with a doctor's advice.</footer>
 
+<div id="cbar" role="status"><span id="cmsg"></span><button class="go" id="cgo" onclick="openCmp()">Compare now</button><button class="clr" onclick="cmpClear()">Clear</button></div>
+<div id="cmodal" role="dialog" aria-modal="true" aria-label="Compare tests" onclick="if(event.target===this)closeCmp()">
+  <div class="cpanel"><div class="chead"><h3>Compare Packages</h3><button onclick="closeCmp()" aria-label="Close">✕</button></div><div class="cscroll" id="cbody"></div></div>
+</div>
+
 <script>
 /* ============================================================
    1) EDIT YOUR LAB DETAILS HERE
@@ -248,7 +299,7 @@ const TESTS = [{"name": "Iron Deficiency Profile Advanced (6 Parameters)","categ
    ============================================================ */
 const $ = id => document.getElementById(id);
 const rupee = n => "₹" + n.toLocaleString("en-IN");
-let cat = "All", picked = new Set(), opened = new Set();
+let cat = "All", picked = new Set(), opened = new Set(), cmp = [], cmpHide = false, cmpOpen = new Set();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* "Group name: item; item; item"  -> group heading with sub-items. Groups are separated by a new line or | */
 function parseParams(s){
@@ -326,7 +377,8 @@ function draw(){
         <div><b>Report</b>${t.report}</div>
       </div>
       <div class="foot">${priceHTML(t)}
-        <button class="add" onclick="toggle(${t.i})">${picked.has(t.i) ? "Remove" : "Add"}</button></div>
+        <div class="acts"><button class="cmpb" aria-pressed="${cmp.includes(t.i)}" onclick="cmpToggle(${t.i})">${cmp.includes(t.i) ? "✓ Comparing" : "⇄ Compare"}</button>
+        <button class="add" onclick="toggle(${t.i})">${picked.has(t.i) ? "Remove" : "Add"}</button></div></div>
     </article>`).join("")
     : `<div class="empty" style="grid-column:1/-1">No tests match your search. Try another name or call us at ${LAB.phoneShow}.</div>`;
   drawOffers();
@@ -338,6 +390,72 @@ function toggle(i){
   $("picked").innerHTML = sel.length ? sel.map(t => `${t.name} — ${rupee(eff(t))}`).join("<br>") : "<em>No tests selected yet.</em>";
   $("total").textContent = rupee(sel.reduce((s,t) => s + eff(t), 0));
   draw();
+}
+
+/* ===== Compare ===== */
+const nk = s => String(s).toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+const ik = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const gKey = g => nk(g.head) || "other";
+const gLabel = g => g.head ? g.head.replace(/\s*\([^)]*\)\s*$/, "").trim() : "Other tests";
+const gItems = g => g.items.length ? g.items : (g.head ? [g.head] : []);
+const IC = { 2:'<span class="ic ok">✓</span>', 1:'<span class="ic part">!</span>', 0:'<span class="ic no">✕</span>' };
+const IO = { 1:'<span class="ic o ok">✓</span>', 0:'<span class="ic o no">✕</span>' };
+
+function cmpBar(msg){
+  $("cbar").style.display = cmp.length ? "flex" : "none";
+  $("cmsg").textContent = msg || (cmp.length + " selected" + (cmp.length < 2 ? " · pick 1 more to compare" : ""));
+  $("cgo").disabled = cmp.length < 2;
+}
+function cmpToggle(i){
+  const k = cmp.indexOf(i); let msg = "";
+  if (k >= 0) cmp.splice(k, 1);
+  else if (cmp.length >= 3) msg = "You can compare up to 3 tests";
+  else cmp.push(i);
+  cmpBar(msg); draw();
+  if ($("cmodal").style.display === "flex"){ cmp.length < 2 ? closeCmp() : renderCmp(); }
+}
+function cmpClear(){ cmp = []; cmpBar(); draw(); }
+function openCmp(){ if (cmp.length < 2) return; $("cmodal").style.display = "flex"; renderCmp(); }
+function closeCmp(){ $("cmodal").style.display = "none"; }
+function cmpGrp(k){ cmpOpen.has(k) ? cmpOpen.delete(k) : cmpOpen.add(k); renderCmp(); }
+function cmpHideToggle(){ cmpHide = !cmpHide; renderCmp(); }
+function cmpBook(i){ if (!picked.has(i)) toggle(i); closeCmp(); $("book").scrollIntoView({behavior:"smooth"}); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeCmp(); });
+
+function renderCmp(){
+  const box = $("cbody"), sy = box.scrollTop, sx = box.scrollLeft;
+  const tests = cmp.map(i => ({ i, t: TESTS[i], sets: new Map() }));
+  const groups = new Map();
+  tests.forEach(o => (o.t.params || []).forEach(g => {
+    const k = gKey(g);
+    if (!o.sets.has(k)) o.sets.set(k, new Set());
+    if (!groups.has(k)) groups.set(k, { label: gLabel(g), items: new Map() });
+    gItems(g).forEach(x => { o.sets.get(k).add(ik(x)); if (!groups.get(k).items.has(ik(x))) groups.get(k).items.set(ik(x), x); });
+  }));
+  const cells = f => tests.map(o => `<div>${f(o)}</div>`).join("");
+  let out = `<div class="cgrid" style="--n:${tests.length}"><div class="stick">
+    <div class="cr hd"><div><div class="legend"><span>${IC[2]} All tests included</span><span>${IC[1]} Partial tests</span><span>${IC[0]} No tests included</span></div></div>
+      ${cells(o => `<h4>${esc(o.t.name)}</h4><div class="fa">Fasting: <b>${esc(o.t.fasting)}</b></div><button class="crm" onclick="cmpToggle(${o.i})">Remove</button>`)}</div>
+    <div class="cr pr"><div><b>Price</b></div>${cells(o => priceHTML(o.t))}</div>
+    <div class="cr"><div><button class="sw" role="switch" aria-checked="${cmpHide}" onclick="cmpHideToggle()">Hide Common<i></i></button></div>
+      ${cells(o => `<button class="cbook" onclick="cmpBook(${o.i})">${picked.has(o.i) ? "Added ✓ · Book" : "Book Now"}</button>`)}</div>
+    <div class="cr cnt"><div>Tests Included:</div>${cells(o => pCount(o.t) ? pCount(o.t) + " Tests" : "—")}</div></div>`;
+  let rows = "";
+  groups.forEach((G, k) => {
+    const st = tests.map(o => { const s = o.sets.get(k); return !s || !s.size ? 0 : (s.size >= G.items.size ? 2 : 1); });
+    if (cmpHide && st.every(v => v === 2)) return;
+    const open = cmpOpen.has(k);
+    rows += `<div class="cr grp"><div><button class="gtog" data-k="${esc(k)}" onclick="cmpGrp(this.dataset.k)">${esc(G.label)} (${G.items.size}) <span>${open ? "▴" : "▾"}</span></button></div>${st.map(v => `<div>${IC[v]}</div>`).join("")}</div>`;
+    if (open) G.items.forEach((lab, key) => {
+      const v = tests.map(o => o.sets.get(k) && o.sets.get(k).has(key) ? 1 : 0);
+      if (cmpHide && v.every(x => x === 1)) return;
+      rows += `<div class="cr itm"><div>${esc(lab)}</div>${v.map(x => `<div>${IO[x]}</div>`).join("")}</div>`;
+    });
+  });
+  if (!groups.size) rows = `<div class="cnote">No parameter lists added yet. Add a <b>Parameters</b> column in your sheet to compare tests in detail.</div>`;
+  else if (!rows) rows = `<div class="cnote">All selected tests include the same parameters.</div>`;
+  box.innerHTML = out + rows + "</div>";
+  box.scrollTop = sy; box.scrollLeft = sx;
 }
 
 $("q").addEventListener("input", draw);
@@ -409,7 +527,7 @@ async function loadSheet(){
         params:parseParams(o.parameters || o.details) };
     });
     if (!list.length) throw new Error("No test rows found in the sheet");
-    TESTS.splice(0, TESTS.length, ...list); picked.clear(); opened.clear(); cat = "All"; chips(); draw();
+    TESTS.splice(0, TESTS.length, ...list); picked.clear(); opened.clear(); cmp = []; cmpBar(); cat = "All"; chips(); draw();
     st.style.color = "#2E7D4F";
     st.textContent = "✓ Live tests loaded from your sheet (" + list.length + " tests" + (list.some(hasOffer) ? ", offers active" : ", no offers") + ")";
   }catch(e){
